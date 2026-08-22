@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "vibesquad",
+  "agents": {
+    "architect": {
+      "displayName": "설계 담당",
+      "tool": "claude-code",
+      "owns": [
+        "docs/architecture.md",
+        "lib/types.ts",
+        "package.json"
+      ],
+      "reads": [],
+      "shared": [
+        {
+          "glob": "data/persons.json",
+          "note": "architect가 초기 인물 예시 데이터를 만들고, feature-developer가 매칭 기능을 만들며 필요한 데이터를 추가합니다. 고치기 전에 서로에게 알릴 것."
+        }
+      ],
+      "denied": []
+    },
+    "feature-developer": {
+      "displayName": "기능 개발 담당",
+      "tool": "codex",
+      "owns": [
+        "app/api/**",
+        "lib/parser/**",
+        "lib/analysis/**",
+        "lib/matching/**",
+        ".env.local"
+      ],
+      "reads": [
+        "lib/types.ts"
+      ],
+      "shared": [
+        {
+          "glob": "data/persons.json",
+          "note": "architect가 초기 인물 예시 데이터를 만들고, feature-developer가 매칭 기능을 만들며 필요한 데이터를 추가합니다. 고치기 전에 서로에게 알릴 것."
+        }
+      ],
+      "denied": []
+    },
+    "ui-developer": {
+      "displayName": "화면 개발 담당",
+      "tool": "claude-code",
+      "owns": [
+        "app/**/*.tsx",
+        "components/**",
+        "app/globals.css"
+      ],
+      "reads": [
+        "lib/types.ts",
+        "app/api/**"
+      ],
+      "shared": [],
+      "denied": [
+        ".env.local"
+      ]
+    },
+    "reviewer": {
+      "displayName": "검수 담당",
+      "tool": "codex",
+      "owns": [
+        "docs/review-notes.md"
+      ],
+      "reads": [
+        "**/*"
+      ],
+      "shared": [],
+      "denied": [
+        ".env.local"
+      ]
+    }
+  }
+}

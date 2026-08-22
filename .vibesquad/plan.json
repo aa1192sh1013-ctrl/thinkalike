@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "locale": "ko",
+    "projectName": "Thinkalike",
+    "idea": "기획서 읽어줘",
+    "goal": "deploy",
+    "experience": "none",
+    "tools": [
+      "claude-code",
+      "codex"
+    ],
+    "createdAt": "2026-08-22T02:41:04.545Z"
+  },
+  "stack": {
+    "name": "Next.js 웹 앱 (화면과 서버 기능을 한 프로젝트에서 함께 만드는 방식)",
+    "why": "랜딩 페이지 같은 화면과, 대화 파일을 분석하는 서버 기능을 한 프로젝트 안에서 같이 만들 수 있습니다. 코드를 몰라도 정해진 명령 몇 번으로 인터넷에 올려서 다른 사람이 쓸 수 있게 만들 수 있습니다.",
+    "packages": [
+      "next",
+      "react",
+      "typescript",
+      "tailwindcss",
+      "zod",
+      "html-to-image"
+    ]
+  },
+  "roles": [
+    {
+      "id": "architect",
+      "archetype": "architect",
+      "emoji": "🧠",
+      "displayName": "설계 담당",
+      "summary": "서비스 전체 구조와 데이터 형태를 정하고, 두 개발 담당자가 바로 작업할 수 있도록 프로젝트 뼈대를 만듭니다.",
+      "responsibilities": [
+        "전체 화면 흐름과 필요한 페이지 목록을 정리합니다.",
+        "대화 데이터, 사용자 프로필, 인물 데이터의 구조(형태)를 정합니다.",
+        "프로젝트 폴더 구조와 기본 설정을 만들어 둡니다.",
+        "인물 후보 목록의 초기 예시 데이터를 만들어 둡니다.",
+        "두 개발 담당자의 작업 범위가 겹치지 않도록 경계를 문서로 정리합니다."
+      ],
+      "consults": [],
+      "tool": "claude-code"
+    },
+    {
+      "id": "feature-developer",
+      "archetype": "feature-developer",
+      "emoji": "⚙️",
+      "displayName": "기능 개발 담당",
+      "summary": "ChatGPT 대화 파일을 분석해서 사고 프로필과 닮은 인물을 찾아주는 핵심 기능을 만듭니다.",
+      "responsibilities": [
+        "업로드된 conversations.json 파일을 읽고 정리하는 기능을 만듭니다.",
+        "대화 내용을 분석해 성향 점수, 관심사, 사고 스타일을 뽑아내는 기능을 만듭니다.",
+        "강점과 맹점을 관찰-원인-대응 구조로 만드는 기능을 만듭니다.",
+        "사용자와 인물 후보를 비교해 가장 닮은 인물 3명과 이유를 찾는 기능을 만듭니다.",
+        "성향에 맞는 추천 도서와 이유를 만드는 기능을 만듭니다.",
+        "대화 원문이 결과에 그대로 노출되지 않도록 안전하게 처리합니다."
+      ],
+      "consults": [
+        "architect"
+      ],
+      "tool": "codex"
+    },
+    {
+      "id": "ui-developer",
+      "archetype": "ui-developer",
+      "emoji": "🎨",
+      "displayName": "화면 개발 담당",
+      "summary": "사용자가 실제로 보고 클릭하는 랜딩 페이지부터 결과 리포트까지 모든 화면을 만듭니다.",
+      "responsibilities": [
+        "첫 화면(랜딩 페이지)과 대화 파일 업로드 화면을 만듭니다.",
+        "분석 중 화면을 단계별로 보여주도록 만듭니다.",
+        "사고 프로필, 닮은 인물, 강점/맹점, 추천 도서를 보여주는 결과 리포트 화면을 만듭니다.",
+        "결과를 이미지로 저장해 공유할 수 있는 공유 카드를 만듭니다.",
+        "화면을 실제 분석 기능과 연결해 처음부터 끝까지 동작하게 만듭니다.",
+        "개인정보 보호 안내 문구를 화면에 명확히 표시합니다."
+      ],
+      "consults": [
+        "architect",
+        "feature-developer"
+      ],
+      "tool": "claude-code"
+    },
+    {
+      "id": "reviewer",
+      "archetype": "reviewer",
+      "emoji": "🔍",
+      "displayName": "검수 담당",
+      "summary": "완성된 서비스를 처음부터 끝까지 점검해서 버그와 빠진 부분, 개인정보 노출 문제를 찾습니다.",
+      "responsibilities": [
+        "업로드부터 결과 화면, 공유 카드까지 전체 흐름이 실제로 이어지는지 확인합니다.",
+        "대화 원문 등 민감한 정보가 결과나 공유 카드에 노출되지 않는지 확인합니다.",
+        "기획서에 있는 MVP 필수 기능 중 빠진 부분이 없는지 확인합니다.",
+        "발견한 문제를 문서로 정리해 남깁니다."
+      ],
+      "consults": [
+        "architect",
+        "feature-developer",
+        "ui-developer"
+      ],
+      "tool": "codex"
+    }
+  ],
+  "ownership": [
+    {
+      "glob": "docs/architecture.md",
+      "roleId": "architect",
+      "mode": "owns",
+      "note": "전체 화면 흐름과 데이터 구조를 정리하는 기준 문서"
+    },
+    {
+      "glob": "lib/types.ts",
+      "roleId": "architect",
+      "mode": "owns",
+      "note": "대화/프로필/인물 데이터 형태를 정하는 기준 파일"
+    },
+    {
+      "glob": "lib/types.ts",
+      "roleId": "feature-developer",
+      "mode": "reads"
+    },
+    {
+      "glob": "lib/types.ts",
+      "roleId": "ui-developer",
+      "mode": "reads"
+    },
+    {
+      "glob": "package.json",
+      "roleId": "architect",
+      "mode": "owns",
+      "note": "프로젝트 기본 설정 파일, 바꿀 일이 있으면 architect와 먼저 상의"
+    },
+    {
+      "glob": "data/persons.json",
+      "roleId": "architect",
+      "mode": "shared",
+      "note": "architect가 초기 인물 예시 데이터를 만들고, feature-developer가 매칭 기능을 만들며 필요한 데이터를 추가합니다. 고치기 전에 서로에게 알릴 것."
+    },
+    {
+      "glob": "data/persons.json",
+      "roleId": "feature-developer",
+      "mode": "shared",
+      "note": "architect가 초기 인물 예시 데이터를 만들고, feature-developer가 매칭 기능을 만들며 필요한 데이터를 추가합니다. 고치기 전에 서로에게 알릴 것."
+    },
+    {
+      "glob": "app/api/**",
+      "roleId": "feature-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "app/api/**",
+      "roleId": "ui-developer",
+      "mode": "reads",
+      "note": "화면에서 호출할 API의 입력/출력 형태를 확인하는 용도"
+    },
+    {
+      "glob": "lib/parser/**",
+      "roleId": "feature-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "lib/analysis/**",
+      "roleId": "feature-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "lib/matching/**",
+      "roleId": "feature-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "app/**/*.tsx",
+      "roleId": "ui-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "components/**",
+      "roleId": "ui-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": "app/globals.css",
+      "roleId": "ui-developer",
+      "mode": "owns"
+    },
+    {
+      "glob": ".env.local",
+      "roleId": "feature-developer",
+      "mode": "owns",
+      "note": "AI 분석에 쓰는 API 키 등 민감한 값을 보관하는 파일"
+    },
+    {
+      "glob": ".env.local",
+      "roleId": "ui-developer",
+      "mode": "denied"
+    },
+    {
+      "glob": ".env.local",
+      "roleId": "reviewer",
+      "mode": "denied"
+    },
+    {
+      "glob": "**/*",
+      "roleId": "reviewer",
+      "mode": "reads",
+      "note": "전체 코드를 읽고 점검하는 용도이며 직접 수정하지 않습니다"
+    },
+    {
+      "glob": "docs/review-notes.md",
+      "roleId": "reviewer",
+      "mode": "owns"
+    }
+  ],
+  "steps": [
+    {
+      "id": "architect-setup",
+      "kind": "agent",
+      "roleId": "architect",
+      "phase": 1,
+      "title": "서비스 구조 설계 및 프로젝트 뼈대 만들기",
+      "goal": "전체 화면 흐름과 데이터 구조를 정리하고, 두 개발 담당자가 바로 작업할 수 있도록 프로젝트 기본 틀을 만든다.",
+      "tasks": [
+        "필요한 화면 목록(랜딩, 업로드, 분석중, 결과 리포트, 공유 카드)을 정리한다.",
+        "대화 데이터, 사용자 프로필, 인물 데이터의 구조를 정의한 파일(lib/types.ts)을 만든다.",
+        "Next.js 프로젝트 뼈대를 만들고 폴더 구조(app, components, lib, data, docs)를 잡는다.",
+        "인물 후보 목록의 예시 데이터를 5명 이상 만들어 둔다(data/persons.json).",
+        "docs/architecture.md에 전체 구조와 각 담당자가 만들 파일 목록을 정리한다."
+      ],
+      "doneWhen": [
+        "docs/architecture.md 파일이 존재하고 화면 흐름과 데이터 구조가 정리되어 있다",
+        "lib/types.ts 파일에 대화/프로필/인물 데이터 형태가 정의되어 있다",
+        "data/persons.json에 예시 인물 데이터가 5명 이상 들어있다",
+        "프로젝트를 로컬에서 실행하면 빈 화면이라도 정상적으로 열린다"
+      ],
+      "handoffTo": [
+        "feature-developer",
+        "ui-developer"
+      ]
+    },
+    {
+      "id": "feature-developer-core",
+      "kind": "agent",
+      "roleId": "feature-developer",
+      "phase": 2,
+      "title": "대화 분석·매칭 핵심 기능 만들기",
+      "goal": "업로드된 ChatGPT 대화 파일을 분석해서 사고 프로필, 강점/맹점, 닮은 인물, 추천 도서를 만들어내는 기능을 완성한다.",
+      "tasks": [
+        "conversations.json 파일을 읽어 대화 개수, 기간, 분량을 계산하는 기능을 만든다.",
+        "대화 내용을 분석해 성향 점수 5~6개와 관심사 비중을 계산하는 기능을 만든다.",
+        "질문 패턴을 바탕으로 사고 스타일 설명 문장을 만드는 기능을 만든다.",
+        "강점 3개와 맹점 1개를 관찰-원인-대응 구조로 만드는 기능을 만든다.",
+        "인물 데이터와 점수를 비교해 가장 닮은 인물 3명과 일치 이유를 찾는 기능을 만든다.",
+        "성향에 맞는 추천 도서 3권(강화/도전/탐색)과 이유를 만드는 기능을 만든다.",
+        "위 기능들을 화면에서 호출할 수 있는 API로 연결하고, 응답에 대화 원문이 포함되지 않는지 확인한다."
+      ],
+      "doneWhen": [
+        "conversations.json 파일을 API에 보내면 대화 개수와 기간이 반환된다",
+        "분석 API 응답에 성향 점수, 관심사, 강점, 맹점이 모두 포함된다",
+        "매칭 API 응답에 닮은 인물 3명과 각각의 일치 이유가 포함된다",
+        "추천 도서 3권과 이유가 API 응답에 포함된다",
+        "API 응답 어디에도 사용자의 대화 원문이 그대로 들어있지 않다"
+      ],
+      "handoffTo": [
+        "ui-developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "ui-developer-screens",
+      "kind": "agent",
+      "roleId": "ui-developer",
+      "phase": 2,
+      "title": "핵심 화면 만들기",
+      "goal": "사용자가 첫인상부터 결과까지 실제로 보게 될 모든 화면을 예시 데이터로 먼저 완성한다.",
+      "tasks": [
+        "랜딩 페이지를 만든다: 핵심 문구, 예시 결과, 시작하기 버튼을 포함한다.",
+        "대화 파일 업로드 화면을 만든다: 드래그 앤 드롭과 개인정보 보호 안내 문구를 포함한다.",
+        "분석 중 화면을 만든다: 분석 단계를 순서대로 보여준다.",
+        "결과 리포트 화면을 만든다: 사고 프로필, 관심사 지도, 사고 스타일, 닮은 인물 Top3, 강점, 맹점, 추천 도서를 순서대로 보여준다.",
+        "공유 카드 화면을 만든다: 결과 요약을 이미지로 저장할 수 있게 한다.",
+        "모든 화면은 우선 예시 데이터로 동작하도록 만든다."
+      ],
+      "doneWhen": [
+        "브라우저에서 랜딩 페이지가 예시 결과와 함께 보인다",
+        "업로드 화면에 개인정보 보호 문구가 보인다",
+        "결과 리포트 화면에 예시 데이터로 프로필, 닮은 인물, 강점, 맹점, 추천 도서가 모두 보인다",
+        "공유 카드가 이미지 형태로 저장된다"
+      ],
+      "handoffTo": []
+    },
+    {
+      "id": "ui-developer-integration",
+      "kind": "agent",
+      "roleId": "ui-developer",
+      "phase": 3,
+      "title": "실제 데이터와 화면 연결하기",
+      "goal": "예시 데이터로 만든 화면을 실제 분석 기능과 연결해서 업로드부터 결과까지 실제로 동작하게 만든다.",
+      "tasks": [
+        "업로드 화면에서 파일을 선택하면 실제 분석 API로 전송되게 연결한다.",
+        "분석 중 화면이 실제 분석이 끝날 때까지 보이도록 연결한다.",
+        "결과 리포트 화면이 예시 데이터 대신 실제 분석 API 응답을 보여주도록 연결한다.",
+        "공유 카드가 실제 결과 데이터를 사용하도록 연결한다.",
+        "회원가입 없이 업로드부터 결과까지 이어지는지 확인한다."
+      ],
+      "doneWhen": [
+        "실제 conversations.json 파일을 올리면 예시가 아닌 진짜 분석 결과가 화면에 보인다",
+        "업로드부터 결과 화면까지 새로고침 없이 자연스럽게 이어진다",
+        "회원가입 화면 없이도 결과까지 도달할 수 있다"
+      ],
+      "handoffTo": [
+        "reviewer"
+      ]
+    },
+    {
+      "id": "reviewer-check",
+      "kind": "agent",
+      "roleId": "reviewer",
+      "phase": 4,
+      "title": "전체 흐름 검수하기",
+      "goal": "완성된 서비스를 처음부터 끝까지 점검하면서 버그, 빠진 기능, 개인정보 노출 문제를 찾아 기록한다.",
+      "tasks": [
+        "랜딩부터 공유 카드까지 전체 흐름을 순서대로 점검한다.",
+        "대화 원문이나 민감한 정보가 결과 화면이나 공유 카드에 노출되는지 확인한다.",
+        "기획서의 MVP 필수 기능 목록과 실제 구현을 하나씩 비교한다.",
+        "발견한 문제를 docs/review-notes.md에 정리한다."
+      ],
+      "doneWhen": [
+        "docs/review-notes.md 파일이 만들어져 있다",
+        "MVP 필수 기능 목록과 실제 구현을 비교한 결과가 기록되어 있다",
+        "개인정보 노출 여부에 대한 점검 결과가 기록되어 있다"
+      ],
+      "handoffTo": []
+    },
+    {
+      "id": "human-tryout",
+      "kind": "human",
+      "phase": 5,
+      "title": "직접 사용해보기",
+      "goal": "실제로 내 ChatGPT 대화 파일을 올려서 처음부터 끝까지 결과를 받아본다.",
+      "tasks": [
+        "내 ChatGPT 계정에서 대화 내보내기(conversations.json)를 받는다.",
+        "서비스에 접속해서 파일을 업로드한다.",
+        "분석이 끝난 뒤 결과 리포트를 처음부터 끝까지 읽어본다.",
+        "공유 카드를 저장해서 실제로 공유할만한 모습인지 확인한다."
+      ],
+      "doneWhen": [
+        "내 대화 파일로 만든 결과 리포트가 화면에 나온다",
+        "닮은 인물, 강점, 맹점, 추천 도서가 자연스럽게 읽힌다",
+        "공유 카드 이미지가 저장되고 내용이 깔끔하게 보인다"
+      ],
+      "handoffTo": []
+    }
+  ],
+  "scaffold": [
+    {
+      "path": "app/api",
+      "kind": "dir",
+      "ownerRoleId": "feature-developer"
+    },
+    {
+      "path": "components",
+      "kind": "dir",
+      "ownerRoleId": "ui-developer"
+    },
+    {
+      "path": "data",
+      "kind": "dir"
+    },
+    {
+      "path": "docs",
+      "kind": "dir"
+    },
+    {
+      "path": "lib/analysis",
+      "kind": "dir",
+      "ownerRoleId": "feature-developer"
+    },
+    {
+      "path": "lib/matching",
+      "kind": "dir",
+      "ownerRoleId": "feature-developer"
+    },
+    {
+      "path": "lib/parser",
+      "kind": "dir",
+      "ownerRoleId": "feature-developer"
+    }
+  ]
+}

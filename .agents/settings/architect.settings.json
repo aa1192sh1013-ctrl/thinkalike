@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(app/api/**)",
+      "Write(app/api/**)",
+      "Edit(lib/parser/**)",
+      "Write(lib/parser/**)",
+      "Edit(lib/analysis/**)",
+      "Write(lib/analysis/**)",
+      "Edit(lib/matching/**)",
+      "Write(lib/matching/**)",
+      "Edit(app/**/*.tsx)",
+      "Write(app/**/*.tsx)",
+      "Edit(components/**)",
+      "Write(components/**)",
+      "Edit(app/globals.css)",
+      "Write(app/globals.css)",
+      "Edit(.env.local)",
+      "Write(.env.local)",
+      "Edit(docs/review-notes.md)",
+      "Write(docs/review-notes.md)"
+    ]
+  }
+}

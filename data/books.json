@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "note": "추천 도서 목록. lib/types.ts 의 BookCatalogEntry 타입을 따릅니다. traitAffinity 는 양수면 그 축이 높은 사람에게 맞는 책(강화), 음수면 그 축의 반대쪽을 건드리는 책(도전)입니다. architect 가 초기 목록을 만들었고 feature-developer 가 추천 기능을 만들며 추가할 수 있습니다.",
+  "books": [
+    {
+      "id": "surely-youre-joking",
+      "title": "파인만 씨, 농담도 잘하시네!",
+      "titleOriginal": "Surely You're Joking, Mr. Feynman!",
+      "author": "리처드 파인만",
+      "topics": ["과학", "호기심", "회고"],
+      "summary": "물리학자가 남의 설명을 믿지 않고 직접 확인하며 살아온 이야기들을 모았습니다. 호기심을 일로 만드는 태도를 보여줍니다.",
+      "traitAffinity": { "skeptical": 70, "exploratory": 60, "systematic": -30 },
+      "suitablePurposes": ["reinforce", "explore"]
+    },
+    {
+      "id": "the-character-of-physical-law",
+      "title": "물리법칙의 특성",
+      "titleOriginal": "The Character of Physical Law",
+      "author": "리처드 파인만",
+      "topics": ["과학", "설명", "사고법"],
+      "summary": "자연법칙이 왜 그런 모습인지를 수식 없이 설명해 나갑니다. 어려운 것을 쉽게 옮기는 방법 자체가 내용입니다.",
+      "traitAffinity": { "analytical": 65, "pragmatic": -20 },
+      "suitablePurposes": ["reinforce", "explore"]
+    },
+    {
+      "id": "deep-work",
+      "title": "딥 워크",
+      "titleOriginal": "Deep Work",
+      "author": "칼 뉴포트",
+      "topics": ["집중", "일하는 방식"],
+      "summary": "방해받지 않는 긴 집중이 어떤 결과를 만드는지, 그런 시간을 어떻게 확보하는지 다룹니다.",
+      "traitAffinity": { "systematic": 60, "exploratory": -55, "pragmatic": 40 },
+      "suitablePurposes": ["reinforce", "challenge"]
+    },
+    {
+      "id": "the-structure-of-scientific-revolutions",
+      "title": "과학혁명의 구조",
+      "titleOriginal": "The Structure of Scientific Revolutions",
+      "author": "토머스 쿤",
+      "topics": ["과학철학", "패러다임"],
+      "summary": "과학이 사실의 축적이 아니라 틀의 교체로 바뀐다고 주장합니다. 내가 쓰는 틀 자체를 의심하게 만듭니다.",
+      "traitAffinity": { "skeptical": 70, "analytical": 40, "pragmatic": -50 },
+      "suitablePurposes": ["challenge", "explore"]
+    },
+    {
+      "id": "range",
+      "title": "늦깎이 천재들의 비밀",
+      "titleOriginal": "Range",
+      "author": "데이비드 엡스타인",
+      "topics": ["학습", "전문성", "폭"],
+      "summary": "한 우물만 파는 것보다 여러 분야를 오간 사람이 더 멀리 가는 경우를 사례로 보여줍니다.",
+      "traitAffinity": { "exploratory": 65, "systematic": -35 },
+      "suitablePurposes": ["reinforce", "challenge"]
+    },
+    {
+      "id": "how-to-take-smart-notes",
+      "title": "제텔카스텐",
+      "titleOriginal": "How to Take Smart Notes",
+      "author": "숀케 아렌스",
+      "topics": ["기록", "지식관리", "글쓰기"],
+      "summary": "흩어진 메모를 서로 연결해 생각이 저절로 자라게 만드는 방법을 설명합니다.",
+      "traitAffinity": { "systematic": 70, "exploratory": 40 },
+      "suitablePurposes": ["reinforce", "challenge"]
+    },
+    {
+      "id": "thinking-fast-and-slow",
+      "title": "생각에 관한 생각",
+      "titleOriginal": "Thinking, Fast and Slow",
+      "author": "대니얼 카너먼",
+      "topics": ["인지", "판단", "편향"],
+      "summary": "빠른 직관과 느린 숙고가 각각 언제 틀리는지를 실험으로 보여줍니다. 자기 판단을 점검하게 만듭니다.",
+      "traitAffinity": { "analytical": 55, "skeptical": 60 },
+      "suitablePurposes": ["challenge", "reinforce"]
+    },
+    {
+      "id": "the-human-condition",
+      "title": "인간의 조건",
+      "titleOriginal": "The Human Condition",
+      "author": "한나 아렌트",
+      "topics": ["철학", "정치", "노동"],
+      "summary": "노동·작업·행위를 구분해 사람이 무엇을 하며 사는지 다시 정의합니다. 익숙한 말의 뜻을 흔듭니다.",
+      "traitAffinity": { "relational": 70, "pragmatic": -60, "analytical": 45 },
+      "suitablePurposes": ["challenge", "explore"]
+    },
+    {
+      "id": "the-design-of-everyday-things",
+      "title": "디자인과 인간 심리",
+      "titleOriginal": "The Design of Everyday Things",
+      "author": "도널드 노먼",
+      "topics": ["디자인", "사용성", "인지"],
+      "summary": "문을 밀지 당길지 헷갈리는 이유부터 시작해, 쓰는 사람의 입장에서 설계한다는 것이 무엇인지 보여줍니다.",
+      "traitAffinity": { "pragmatic": 65, "relational": 45, "analytical": 30 },
+      "suitablePurposes": ["reinforce", "explore"]
+    },
+    {
+      "id": "essentialism",
+      "title": "에센셜리즘",
+      "titleOriginal": "Essentialism",
+      "author": "그렉 맥커운",
+      "topics": ["선택", "우선순위"],
+      "summary": "더 많이 하는 대신 더 적게, 그러나 제대로 하는 쪽으로 판단 기준을 옮기는 방법을 다룹니다.",
+      "traitAffinity": { "pragmatic": 60, "exploratory": -65 },
+      "suitablePurposes": ["challenge"]
+    },
+    {
+      "id": "seeing-like-a-state",
+      "title": "국가처럼 보기",
+      "titleOriginal": "Seeing Like a State",
+      "author": "제임스 C. 스콧",
+      "topics": ["제도", "사회", "설계"],
+      "summary": "위에서 깔끔하게 설계한 제도가 현장에서 왜 실패하는지를 여러 사례로 추적합니다.",
+      "traitAffinity": { "systematic": -50, "pragmatic": 40, "relational": 50 },
+      "suitablePurposes": ["challenge", "explore"]
+    },
+    {
+      "id": "godel-escher-bach",
+      "title": "괴델, 에셔, 바흐",
+      "titleOriginal": "Gödel, Escher, Bach",
+      "author": "더글러스 호프스태터",
+      "topics": ["논리", "인지", "패턴"],
+      "summary": "수학과 그림과 음악에서 같은 구조를 찾아내며 생각한다는 것이 무엇인지 묻습니다.",
+      "traitAffinity": { "analytical": 75, "exploratory": 60, "pragmatic": -55 },
+      "suitablePurposes": ["explore", "reinforce"]
+    },
+    {
+      "id": "the-annotated-turing",
+      "title": "튜링의 이미테이션 게임",
+      "titleOriginal": "The Annotated Turing",
+      "author": "찰스 펫졸드",
+      "topics": ["컴퓨터과학", "논리", "역사"],
+      "summary": "튜링의 원논문을 한 줄씩 따라가며 계산이라는 개념이 어떻게 정의되었는지 보여줍니다.",
+      "traitAffinity": { "analytical": 80, "systematic": 55, "pragmatic": -30 },
+      "suitablePurposes": ["reinforce", "explore"]
+    },
+    {
+      "id": "a-room-of-ones-own",
+      "title": "자기만의 방",
+      "titleOriginal": "A Room of One's Own",
+      "author": "버지니아 울프",
+      "topics": ["문학", "사회", "창작"],
+      "summary": "창작에는 돈과 공간이라는 조건이 필요하다는 사실에서 출발해, 개인의 경험으로 구조를 읽어냅니다.",
+      "traitAffinity": { "relational": 75, "pragmatic": -40, "systematic": -30 },
+      "suitablePurposes": ["explore", "challenge"]
+    },
+    {
+      "id": "nonviolent-communication",
+      "title": "비폭력대화",
+      "titleOriginal": "Nonviolent Communication",
+      "author": "마셜 로젠버그",
+      "topics": ["대화", "관계", "감정"],
+      "summary": "판단을 빼고 관찰과 필요를 말하는 방식으로 대화를 바꾸는 구체적인 방법을 다룹니다.",
+      "traitAffinity": { "relational": 70, "analytical": -45 },
+      "suitablePurposes": ["challenge"]
+    },
+    {
+      "id": "the-origin-of-species",
+      "title": "종의 기원",
+      "titleOriginal": "On the Origin of Species",
+      "author": "찰스 다윈",
+      "topics": ["생물학", "과학", "논증"],
+      "summary": "하나의 가설을 세우고 그에 불리한 사실까지 스스로 검토해 나가는 논증의 본보기입니다.",
+      "traitAffinity": { "skeptical": 65, "systematic": 60, "analytical": 50 },
+      "suitablePurposes": ["reinforce", "explore"]
+    },
+    {
+      "id": "superforecasting",
+      "title": "슈퍼 예측",
+      "titleOriginal": "Superforecasting",
+      "author": "필립 테틀록",
+      "topics": ["예측", "판단", "확률"],
+      "summary": "예측을 잘하는 사람들이 어떤 습관을 갖고 있는지를 대규모 실험으로 밝혀냅니다.",
+      "traitAffinity": { "skeptical": 70, "analytical": 55, "systematic": 45 },
+      "suitablePurposes": ["reinforce", "challenge"]
+    }
+  ]
+}

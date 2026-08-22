@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.env.local)",
+      "Write(.env.local)",
+      "Read(.env.local)",
+      "Edit(lib/types.ts)",
+      "Write(lib/types.ts)",
+      "Edit(app/api/**)",
+      "Write(app/api/**)",
+      "Edit(docs/architecture.md)",
+      "Write(docs/architecture.md)",
+      "Edit(package.json)",
+      "Write(package.json)",
+      "Edit(lib/parser/**)",
+      "Write(lib/parser/**)",
+      "Edit(lib/analysis/**)",
+      "Write(lib/analysis/**)",
+      "Edit(lib/matching/**)",
+      "Write(lib/matching/**)",
+      "Edit(docs/review-notes.md)",
+      "Write(docs/review-notes.md)"
+    ]
+  }
+}
