@@ -18,6 +18,8 @@ import { InterestMap } from "./InterestMap";
 import { PersonMatches } from "./PersonMatches";
 import { QuestionPatterns } from "./QuestionPatterns";
 import { readStoredReport } from "./report-store";
+import { SaveAllSections } from "./SaveAllSections";
+import { SaveSectionButton } from "./SaveSectionButton";
 import { SAMPLE_REPORT } from "./sample-report";
 import { TraitBars } from "./TraitBars";
 import { TraitRadar } from "./TraitRadar";
@@ -130,6 +132,8 @@ export function ReportView() {
       <div className="mt-14 space-y-14">
         {/* 2. 성향 점수 6축 */}
         <Section
+          id="report-section-01"
+          action={<SaveSectionButton targetId="report-section-01" fileName="thinkalike-01-사고성향6축" />}
           step="01"
           title="사고 성향 6축"
           hint="가운데(50)가 기준입니다. 양쪽 끝이 다 의미 있는 값이라, 낮다고 부족한 게 아닙니다."
@@ -143,14 +147,18 @@ export function ReportView() {
         </Section>
 
         {/* 3. 관심사 지도 */}
-        <Section step="02" title="관심사 지도" hint="어떤 주제에 시간을 썼는지.">
+        <Section id="report-section-02"
+          action={<SaveSectionButton targetId="report-section-02" fileName="thinkalike-02-관심사지도" />}
+          step="02" title="관심사 지도" hint="어떤 주제에 시간을 썼는지.">
           <Card>
             <InterestMap interests={profile.interests} />
           </Card>
         </Section>
 
         {/* 4. 사고 스타일 설명 */}
-        <Section step="03" title="사고 스타일" hint="어떤 식으로 묻는 사람인지.">
+        <Section id="report-section-03"
+          action={<SaveSectionButton targetId="report-section-03" fileName="thinkalike-03-사고스타일" />}
+          step="03" title="사고 스타일" hint="어떤 식으로 묻는 사람인지.">
           <Card>
             <p className="text-[15.5px] leading-[1.8]">{profile.style.summary}</p>
             {profile.style.questionPatterns.length > 0 && (
@@ -166,6 +174,8 @@ export function ReportView() {
 
         {/* 5. 닮은 인물 Top 3 */}
         <Section
+          id="report-section-04"
+          action={<SaveSectionButton targetId="report-section-04" fileName="thinkalike-04-닮은인물Top3" />}
           step="04"
           title="닮은 인물 Top 3"
           hint="성향 6축을 견주어 가장 가까운 사람을 찾았습니다."
@@ -175,6 +185,8 @@ export function ReportView() {
 
         {/* 6. 강점 3개 */}
         <Section
+          id="report-section-05"
+          action={<SaveSectionButton targetId="report-section-05" fileName="thinkalike-05-강점" />}
           step="05"
           title="강점"
           hint="대화에서 반복해 나타난 것을 관찰 → 원인 → 대응 순으로 풀었습니다."
@@ -188,6 +200,8 @@ export function ReportView() {
 
         {/* 7. 맹점 1개 — 강점 뒤에 오는 자리입니다 */}
         <Section
+          id="report-section-06"
+          action={<SaveSectionButton targetId="report-section-06" fileName="thinkalike-06-맹점" />}
           step="06"
           title="맹점"
           hint="가장 큰 강점이 치르는 대가입니다. 고칠 결점이라기보다 알고 있으면 되는 것입니다."
@@ -197,6 +211,8 @@ export function ReportView() {
 
         {/* 8. 추천 도서 3권 */}
         <Section
+          id="report-section-07"
+          action={<SaveSectionButton targetId="report-section-07" fileName="thinkalike-07-추천도서" />}
           step="07"
           title="다음에 읽을 책"
           hint="지금을 밀어 주는 책, 흔드는 책, 넓히는 책 한 권씩."
@@ -204,6 +220,9 @@ export function ReportView() {
           <BookList books={books} />
         </Section>
       </div>
+
+      {/* 구획별 이미지 저장 */}
+      <SaveAllSections />
 
       {/* 9. 공유 카드로 */}
       <div className="mt-16 rounded-2xl border border-line bg-surface-2/60 p-7 text-center">

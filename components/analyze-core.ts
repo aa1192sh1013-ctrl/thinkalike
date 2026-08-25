@@ -13,7 +13,7 @@
  * `app/api/**` 의 서버 API 는 그대로 남아 있습니다 (외부에서 쓰거나 시험할 때 사용).
  */
 import { buildReport, RawTextLeakError } from "@/lib/analysis/build-report";
-import { readUploadedConversations } from "@/lib/parser/read-upload";
+import { readUploadedFiles } from "@/lib/parser/read-upload";
 import type { ApiError, Report } from "@/lib/types";
 
 /** 분석 결과 — 성공이면 리포트, 실패면 화면에 그대로 보여 줄 오류 */
@@ -22,16 +22,14 @@ export type AnalysisOutcome =
   | { ok: false; error: ApiError["error"] };
 
 /**
- * 파일 하나를 읽어 리포트까지 만듭니다.
+ * 고른 파일들을 읽어 리포트까지 만듭니다.
+ * 내보내기가 여러 개로 쪼개져 있으면 합쳐서 하나의 결과를 냅니다.
  * 이 함수는 메인 스레드에서도, 작업자(worker) 안에서도 똑같이 돌아갑니다.
  */
-export async function analyzeConversationsFile(file: File): Promise<AnalysisOutcome> {
-  // 서버와 똑같은 검사를 태우기 위해 FormData 모양으로 맞춰 줍니다.
-  // FormData 와 File 은 브라우저에도 있는 것이라 그대로 쓸 수 있습니다.
-  const form = new FormData();
-  form.append("file", file);
-
-  const read = await readUploadedConversations(form);
+export async function analyzeConversationsFiles(
+  files: File[],
+): Promise<AnalysisOutcome> {
+  const read = await readUploadedFiles(files);
   if (!read.ok) {
     return { ok: false, error: { code: read.code, message: read.message } };
   }

@@ -24,20 +24,26 @@ export function Container({
 
 /** 번호가 붙은 리포트 구획 */
 export function Section({
+  id,
   step,
   title,
   hint,
+  action,
   children,
   className,
 }: {
+  /** 구획별 이미지 저장에서 이 구획을 찾을 때 씁니다 */
+  id?: string;
   step?: string;
   title: string;
   hint?: string;
+  /** 제목 오른쪽에 놓을 것 (저장 버튼 등) */
+  action?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={cx("scroll-mt-20", className)}>
+    <section id={id} className={cx("scroll-mt-20", className)}>
       <div className="mb-4 flex items-baseline gap-2.5">
         {step && (
           <span className="text-[11px] font-semibold tracking-[0.14em] text-faint tabular-nums">
@@ -45,6 +51,7 @@ export function Section({
           </span>
         )}
         <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+        {action && <div className="ml-auto">{action}</div>}
       </div>
       {hint && <p className="mb-4 text-[13.5px] leading-relaxed text-muted">{hint}</p>}
       {children}

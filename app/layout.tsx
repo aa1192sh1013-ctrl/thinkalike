@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -65,7 +66,18 @@ export default function RootLayout({
             </p>
           </div>
         </footer>
+
+        {/*
+          방문 통계 — 배포한 뒤 "쓰는 사람이 있는지" 정도를 보기 위한 것입니다.
+          쿠키를 쓰지 않고 영구 식별자도 만들지 않으며(요청에서 만든 해시로 구분,
+          24시간 뒤 폐기) 집계 값만 남습니다. 그래서 화면의 개인정보 안내
+          ("누가 올렸는지 기록하지 않습니다")와 어긋나지 않습니다.
+          대화 파일과 분석 결과는 여기에 전혀 포함되지 않습니다.
+          Vercel 에 배포했을 때만 동작하고, 로컬에서는 아무 일도 하지 않습니다.
+        */}
+        <Analytics />
       </body>
     </html>
   );
 }
+

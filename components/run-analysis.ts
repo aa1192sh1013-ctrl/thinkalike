@@ -6,7 +6,7 @@
  * 되도록 작업자(worker)에서 돌리고, 만들 수 없는 환경이면 화면 쪽에서 그대로 돌립니다.
  * 어느 쪽이든 결과는 같습니다 — 작업자는 화면이 멈추지 않게 하려는 것뿐입니다.
  */
-import { analyzeConversationsFile, type AnalysisOutcome } from "./analyze-core";
+import { analyzeConversationsFiles, type AnalysisOutcome } from "./analyze-core";
 
 /** 분석 실행 손잡이 — 중간에 그만두려면 cancel() */
 export interface AnalysisRun {
@@ -14,13 +14,13 @@ export interface AnalysisRun {
   cancel: () => void;
 }
 
-export function runAnalysis(file: File): AnalysisRun {
+export function runAnalysis(files: File[]): AnalysisRun {
   let worker: Worker | null = null;
   let cancelled = false;
 
   const result = new Promise<AnalysisOutcome>((resolve) => {
     const runHere = () => {
-      analyzeConversationsFile(file).then((outcome) => {
+      analyzeConversationsFiles(files).then((outcome) => {
         if (!cancelled) resolve(outcome);
       });
     };
@@ -49,7 +49,7 @@ export function runAnalysis(file: File): AnalysisRun {
       if (!cancelled) runHere();
     };
 
-    worker.postMessage(file);
+    worker.postMessage(files);
   });
 
   return {

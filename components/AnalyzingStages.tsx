@@ -15,7 +15,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ANALYSIS_STAGES, type ApiError } from "@/lib/types";
-import { clearPendingFile, getPendingFile } from "./pending-file";
+import { clearPendingFiles, getPendingFiles } from "./pending-file";
 import { clearReport, saveReport } from "./report-store";
 import { runAnalysis } from "./run-analysis";
 import { CheckIcon, cx } from "./ui";
@@ -52,10 +52,10 @@ export function AnalyzingStages() {
 
   // ── 1. 실제 분석 요청 ────────────────────────────────────────────────
   useEffect(() => {
-    const file = getPendingFile();
+    const files = getPendingFiles();
 
     // 파일 없이 이 주소로 바로 들어온 경우 (새로고침 등)
-    if (!file) {
+    if (files.length === 0) {
       router.replace("/upload");
       return;
     }
@@ -68,7 +68,7 @@ export function AnalyzingStages() {
     setSlow(false);
 
     let cancelled = false;
-    const run = runAnalysis(file);
+    const run = runAnalysis(files);
 
     const timeoutId = setTimeout(() => {
       if (cancelled) return;
@@ -91,7 +91,7 @@ export function AnalyzingStages() {
           return;
         }
         saveReport(outcome.report);
-        clearPendingFile();
+        clearPendingFiles();
         setFinished(true);
       })
       .catch(() => {
@@ -163,7 +163,7 @@ export function AnalyzingStages() {
 
   // ── 실패 화면 ───────────────────────────────────────────────────────
   if (error) {
-    const canRetry = getPendingFile() !== null;
+    const canRetry = getPendingFiles().length > 0;
 
     return (
       <div className="rounded-2xl border border-line bg-surface p-6 text-center">

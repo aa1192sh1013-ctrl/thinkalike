@@ -29,11 +29,11 @@ const WHAT_YOU_GET = [
 const STEPS = [
   {
     title: "대화 기록 내려받기",
-    body: "ChatGPT 설정 → 데이터 제어 → 데이터 내보내기. 메일로 받은 압축파일 안에 conversations.json 이 있습니다.",
+    body: "ChatGPT 설정 → 데이터 제어 → 데이터 내보내기. 메일로 받은 압축파일을 풀면 conversations 로 시작하는 JSON 파일이 들어 있습니다.",
   },
   {
     title: "파일 올리기",
-    body: "끌어다 놓기만 하면 됩니다. 회원가입도, 서버 전송도 없습니다.",
+    body: "끌어다 놓기만 하면 됩니다. 대화가 많아 파일이 여러 개로 나뉘어 있으면 전부 함께 고르세요. 회원가입도, 서버 전송도 없습니다.",
   },
   {
     title: "결과 읽기",

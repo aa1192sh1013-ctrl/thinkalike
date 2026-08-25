@@ -5,9 +5,9 @@
  * 그동안 화면이 통째로 멈춰(스크롤도 버튼도 안 먹음) 고장 난 것처럼 보입니다.
  * 여기서 돌리면 화면은 계속 부드럽게 움직입니다.
  */
-import { analyzeConversationsFile, type AnalysisOutcome } from "./analyze-core";
+import { analyzeConversationsFiles, type AnalysisOutcome } from "./analyze-core";
 
-self.onmessage = async (event: MessageEvent<File>) => {
-  const outcome: AnalysisOutcome = await analyzeConversationsFile(event.data);
+self.onmessage = async (event: MessageEvent<File[]>) => {
+  const outcome: AnalysisOutcome = await analyzeConversationsFiles(event.data);
   self.postMessage(outcome);
 };
